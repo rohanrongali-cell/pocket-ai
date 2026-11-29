@@ -10,7 +10,7 @@ Pocket reads a typed (or transcribed) assistant command and returns what the per
 | Pocket | Google BERT-mini | 11.1M | 11.4 MB | 88.7% | 80.7% | 71.3% |
 | Pocket-plus | Google BERT-small | 28.6M | 28.9 MB | 89.1% | 81.8% | 72.4% |
 
-Scores are on the full MASSIVE en-US **test** set (2,974 commands), computed from the output of the 8-bit JavaScript engine that the demo page ships. The PyTorch scores of the same checkpoints are in `shipped.json`. Model selection (epochs, settings, which run to ship) used only the dev set (2,033 commands).
+Scores are on the full MASSIVE en-US **test** set (2,974 commands), computed from the output of the 8-bit JavaScript engine that the demo page ships. The PyTorch scores of the same checkpoints are in `results/shipped.json`. Model selection (epochs, settings, which run to ship) used only the dev set (2,033 commands).
 
 ## Comparison with small general-purpose LLMs
 
@@ -68,7 +68,7 @@ The demo threshold was chosen on the dev set. "Right action offered" means Pocke
 - Data: MASSIVE (CC BY 4.0): FitzGerald et al., 2022, *MASSIVE: A 1M-Example Multilingual Natural Language Understanding Dataset with 51 Typologically-Diverse Languages*. Credit is required when you share or sell anything built on it.
 - Practice commands: generated with Qwen3-4B-Instruct-2507 (Apache-2.0).
 
-## Claims you can make (all checkable from this folder)
+## Claims you can make (all checkable from this repository)
 
 - "Pocket is 11.1M parameters, 11.4 MB, and runs fully offline in a browser tab."
 - "On Amazon's MASSIVE benchmark it identifies 88.7% of commands correctly; SmolLM2-135M-Instruct, 12× bigger, gets 10.0% when prompted with the same label list and examples."

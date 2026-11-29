@@ -246,7 +246,7 @@ def model_card(shipped: dict, baselines: dict, generated: dict | None, n_test: i
                      f"{s['weights_bytes'] / 1e6:.1f} MB | {pct(t['intent_accuracy'])} | {pct(t['slot_f1'])} | {pct(t['exact_match'])} |")
     lines += ["", f"Scores are on the full MASSIVE en-US **test** set ({n_test:,} commands), computed from the output of the "
               "8-bit JavaScript engine that the demo page ships. The PyTorch scores of the same checkpoints are in "
-              "`shipped.json`. Model selection (epochs, settings, which run to ship) used only the dev set "
+              "`results/shipped.json`. Model selection (epochs, settings, which run to ship) used only the dev set "
               f"({n_dev:,} commands).", ""]
     lines += ["## Comparison with small general-purpose LLMs", "", "| Model | Parameters | Intent acc. | Slot F1 | Exact match |",
               "|---|---|---|---|---|"]
@@ -323,7 +323,7 @@ def model_card(shipped: dict, baselines: dict, generated: dict | None, n_test: i
               "anything built on it.",
               *([f"- Practice commands: generated with {GENERATOR[0]} ({GENERATOR[1]})."] if generated and generated.get("count") else []),
               ""]
-    lines += ["## Claims you can make (all checkable from this folder)", ""]
+    lines += ["## Claims you can make (all checkable from this repository)", ""]
     t = main["js_int8_test"]
     lines.append(f"- \"Pocket is {main['params'] / 1e6:.1f}M parameters, {main['weights_bytes'] / 1e6:.1f} MB, and runs fully offline in a browser tab.\"")
     if smallest_llm:

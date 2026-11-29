@@ -1,0 +1,5 @@
+# The demo pages are built by demo/build_demo.py and hold the model weights; keep them out of diffs and language stats.
+index.html linguist-generated=true
+Pocket-plus.html linguist-generated=true
+results/*.jsonl linguist-generated=true
+data/*.jsonl linguist-vendored=true

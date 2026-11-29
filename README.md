@@ -2,7 +2,9 @@
 
 Pocket turns everyday commands into actions: *"wake me up at seven tomorrow"* becomes **set an alarm** with time = *seven* and date = *tomorrow*. It runs entirely in your browser tab. There's no server, no API key and no internet connection.
 
-**▶ [Try the live demo](https://rohanrongali-cell.github.io/pocket-ai/)**. You can also download [`index.html`](index.html) and open it offline.
+**▶ [Try the live demo](https://rohanrongali-cell.github.io/pocket-ai/)**, or the bigger, slightly more accurate [Pocket-plus demo](https://rohanrongali-cell.github.io/pocket-ai/Pocket-plus.html).
+
+To keep it offline, open a demo and press **Ctrl+S** (**Cmd+S** on a Mac) to save the page. The saved file works with no internet. The demo pages are single HTML files with the model inside (`index.html` 15 MB, `Pocket-plus.html` 39 MB), which is too big for GitHub's file viewer, so use the links above to open them.
 
 - **Small:** 11.1M parameters, 11.4 MB of 8-bit weights. That's about 12× smaller than SmolLM2-135M, one of the smallest chat LLMs.
 - **Accurate at its job:** it identifies 88.7% of commands correctly on Amazon's MASSIVE benchmark (2,974 test commands).
@@ -17,7 +19,7 @@ Full MASSIVE en-US test set (2,974 commands), all scored by the same code. Pocke
 |---|---|---|---|---|
 | **Pocket-tiny** | **4.4M** | **87.1%** | **77.2%** | **67.7%** |
 | **Pocket** | **11.1M** | **88.7%** | **80.7%** | **71.3%** |
-| **Pocket-plus** ([demo](Pocket-plus.html)) | **28.6M** | **89.1%** | **81.8%** | **72.4%** |
+| **Pocket-plus** ([demo](https://rohanrongali-cell.github.io/pocket-ai/Pocket-plus.html)) | **28.6M** | **89.1%** | **81.8%** | **72.4%** |
 | SmolLM2-135M-Instruct | 135M | 10.0% | 7.8% | 1.4% |
 | LFM2-350M | 354M | 18.1% | 15.2% | 3.9% |
 | SmolLM2-360M-Instruct | 362M | 10.9% | 12.2% | 2.4% |
@@ -38,10 +40,10 @@ Everything trained on one consumer GPU (RTX 5080). The full pipeline takes rough
 
 ## Run it yourself
 
-On Windows with an NVIDIA GPU, double-click `RUN_ME.bat`. It creates a Python environment, downloads the models, and runs every stage with progress in `results/log.txt`. It can be stopped and restarted safely. Then build the demo pages:
+On Windows with an NVIDIA GPU, double-click `RUN_ME.bat`. It creates a Python environment, downloads the models, and runs every stage with progress in `results/log.txt`. It can be stopped and restarted safely. Then build the demo pages. This step needs [Node.js](https://nodejs.org), because it re-scores each model with the same JavaScript engine the pages use:
 
 ```
-python tools/make_report.py --results results --student pocket_v3_aug4 --tiny pocket_tiny_v3_aug4 --plus pocket_plus_v3_aug4 --out site
+.venv\Scripts\python tools\make_report.py --results results --student pocket_v3_aug4 --tiny pocket_tiny_v3_aug4 --plus pocket_plus_v3_aug4 --out site
 ```
 
 | Path | What it is |
@@ -50,7 +52,7 @@ python tools/make_report.py --results results --student pocket_v3_aug4 --tiny po
 | `tools/run_all.py` | the whole pipeline, stage by stage |
 | `tools/make_report.py` | re-scores the shipped models with the JavaScript engine, builds the demo pages and the model card |
 | `demo/` | the JavaScript engine and the page template |
-| `results/` | summary, benchmark numbers, LLM baseline outputs and the generated practice commands |
+| `results/` | summary, benchmark numbers, LLM baseline outputs and the generated practice commands (`generated.jsonl` is 5 MB: use **Download raw file** to see it) |
 | `data/` | MASSIVE 1.1 en-US (CC BY 4.0) |
 
 ## Limitations
