@@ -1,0 +1,300 @@
+{
+ "best_by_base": {
+  "google/bert_uncased_L-2_H-128_A-2": "pocket_tiny_v3_aug4",
+  "google/bert_uncased_L-4_H-256_A-4": "pocket_v3_aug4",
+  "google/bert_uncased_L-4_H-512_A-8": "pocket_plus_v3_aug4"
+ },
+ "students": {
+  "mini_distilled_aug0": {
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "dev_em": 0.6945400885391048,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8618022864828514,
+    "slot_f1": 0.782957918631046,
+    "exact_match": 0.6812373907195696
+   }
+  },
+  "mini_distilled_aug2": {
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "dev_em": 0.7122479094933596,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8769334229993275,
+    "slot_f1": 0.8039487357118117,
+    "exact_match": 0.6983860121049092
+   }
+  },
+  "mini_lr1e-4_aug2": {
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "dev_em": 0.6832267584849976,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.867518493611298,
+    "slot_f1": 0.7689696146664403,
+    "exact_match": 0.6687962340282448
+   }
+  },
+  "mini_lr2e-4_aug0": {
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "dev_em": 0.6969995081160846,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8618022864828514,
+    "slot_f1": 0.774271012006861,
+    "exact_match": 0.6765299260255548
+   }
+  },
+  "mini_lr2e-4_aug0_e60": {
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "dev_em": 0.6822429906542056,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.863483523873571,
+    "slot_f1": 0.7478647078920396,
+    "exact_match": 0.6620712844653666
+   }
+  },
+  "mini_lr2e-4_aug2": {
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "dev_em": 0.6606000983767831,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8601210490921318,
+    "slot_f1": 0.7665599190965785,
+    "exact_match": 0.6570275722932079
+   }
+  },
+  "mini_lr2e-4_aug4": {
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "dev_em": 0.6591244466305952,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8453261600537996,
+    "slot_f1": 0.7565822999830134,
+    "exact_match": 0.6418964357767317
+   }
+  },
+  "mini_lr3e-4_aug2": {
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "dev_em": 0.6625676340383669,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8530598520511096,
+    "slot_f1": 0.7649690295939436,
+    "exact_match": 0.6543375924680565
+   }
+  },
+  "pocket_plus_v3": {
+   "base": "google/bert_uncased_L-4_H-512_A-8",
+   "params": 28588715,
+   "dev_em": 0.736350221347762,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.886684599865501,
+    "slot_f1": 0.8073585560569247,
+    "exact_match": 0.7138533960995292
+   }
+  },
+  "pocket_plus_v3_aug4": {
+   "base": "google/bert_uncased_L-4_H-512_A-8",
+   "params": 28588715,
+   "dev_em": 0.7437284800787014,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8910558170813719,
+    "slot_f1": 0.8189685012114919,
+    "exact_match": 0.7239408204438467
+   }
+  },
+  "pocket_tiny_v3": {
+   "base": "google/bert_uncased_L-2_H-128_A-2",
+   "params": 4391467,
+   "dev_em": 0.6837186424003935,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8702084734364492,
+    "slot_f1": 0.7661040303134689,
+    "exact_match": 0.67182246133154
+   }
+  },
+  "pocket_tiny_v3_aug4": {
+   "base": "google/bert_uncased_L-2_H-128_A-2",
+   "params": 4391467,
+   "dev_em": 0.6881455976389572,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8705447209145931,
+    "slot_f1": 0.7730630475863254,
+    "exact_match": 0.6755211835911231
+   }
+  },
+  "pocket_v3": {
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "dev_em": 0.7191342843089031,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8836583725622058,
+    "slot_f1": 0.8006926406926406,
+    "exact_match": 0.7088096839273705
+   }
+  },
+  "pocket_v3_aug4": {
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "dev_em": 0.7260206591244466,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.887020847343645,
+    "slot_f1": 0.8058874458874458,
+    "exact_match": 0.7114996637525218
+   }
+  },
+  "pocket_v3_nogen_aug4": {
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "dev_em": 0.7132316773241515,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8786146603900471,
+    "slot_f1": 0.7973514549573096,
+    "exact_match": 0.6970410221923335
+   }
+  },
+  "tiny_distilled": {
+   "base": "google/bert_uncased_L-2_H-128_A-2",
+   "params": 4391467,
+   "dev_em": 0.6424003935071323,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8295225285810356,
+    "slot_f1": 0.7216459197786999,
+    "exact_match": 0.6193678547410895
+   }
+  }
+ },
+ "teachers": {
+  "teacher_deberta": {
+   "params": 434187435,
+   "dev_em": 0.7402852926709297,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.9034969737726967,
+    "slot_f1": 0.8155070958809275,
+    "exact_match": 0.7370544720914594
+   }
+  },
+  "teacher_electra": {
+   "params": 334267563,
+   "dev_em": 0.4426955238563699,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.8850033624747814,
+    "slot_f1": 0.3508985683825769,
+    "exact_match": 0.45998655010087425
+   }
+  },
+  "teacher_s42": {
+   "params": 354485419,
+   "dev_em": 0.7535661583866208,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.894754539340955,
+    "slot_f1": 0.8210562890896456,
+    "exact_match": 0.7316745124411567
+   }
+  },
+  "teacher_s7": {
+   "params": 354485419,
+   "dev_em": 0.7530742744712248,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.9014794889038332,
+    "slot_f1": 0.8198260869565217,
+    "exact_match": 0.7377269670477471
+   }
+  },
+  "teacher_v2": {
+   "params": 354485419,
+   "dev_em": 0.7545499262174127,
+   "test": {
+    "n": 2974,
+    "intent_accuracy": 0.9028244788164089,
+    "slot_f1": 0.8211001214645149,
+    "exact_match": 0.7330195023537324
+   }
+  }
+ },
+ "baselines": {
+  "HuggingFaceTB/SmolLM2-135M-Instruct": {
+   "params": 134515008,
+   "n": 2974,
+   "intent_accuracy": 0.09952925353059852,
+   "slot_f1": 0.07773993187737928,
+   "exact_match": 0.014458641560188298
+  },
+  "HuggingFaceTB/SmolLM2-360M-Instruct": {
+   "params": 361821120,
+   "n": 2974,
+   "intent_accuracy": 0.1089441829186281,
+   "slot_f1": 0.12156357388316151,
+   "exact_match": 0.023537323470073975
+  },
+  "LiquidAI/LFM2-350M": {
+   "params": 354483968,
+   "n": 2974,
+   "intent_accuracy": 0.1809011432414257,
+   "slot_f1": 0.15168657029122146,
+   "exact_match": 0.03900470746469401
+  },
+  "Qwen/Qwen2.5-0.5B-Instruct": {
+   "params": 494032768,
+   "n": 2974,
+   "intent_accuracy": 0.33221250840618693,
+   "slot_f1": 0.1533667993768392,
+   "exact_match": 0.06287827841291191
+  },
+  "Qwen/Qwen3-0.6B": {
+   "params": 596049920,
+   "n": 2974,
+   "intent_accuracy": 0.49226630800269,
+   "slot_f1": 0.21251071122536416,
+   "exact_match": 0.07330195023537324
+  },
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "params": 1543714304,
+   "n": 2974,
+   "intent_accuracy": 0.5669132481506388,
+   "slot_f1": 0.264397507977511,
+   "exact_match": 0.11768661735036987
+  }
+ },
+ "generated": 53495,
+ "generated_stats": {
+  "kept": 53495,
+  "dropped_exact_massive_sentence": 256,
+  "dropped_near_dev_or_test": 1028,
+  "dropped_duplicate": 2216,
+  "dropped_malformed": 3178,
+  "prompts": 3000,
+  "generator": "Qwen/Qwen3-4B-Instruct-2507",
+  "minutes": 17.0
+ },
+ "ensemble": [
+  "teacher_v2",
+  "teacher_s7",
+  "teacher_s42",
+  "teacher_deberta"
+ ],
+ "gpu": "NVIDIA GeForce RTX 5080, 610.88, 16303 MiB",
+ "torch": "2.14.1+cu130 5.24.1 True NVIDIA GeForce RTX 5080"
+}

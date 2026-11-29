@@ -1,0 +1,5 @@
+en-US.jsonl is the English (en-US) portion of the MASSIVE dataset, version 1.1.
+MASSIVE (c) Amazon.com, Inc. Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+FitzGerald et al., 2022. "MASSIVE: A 1M-Example Multilingual Natural Language Understanding Dataset
+with 51 Typologically-Diverse Languages." https://github.com/alexa/massive
+No changes were made to the data.

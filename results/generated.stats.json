@@ -1,0 +1,10 @@
+{
+ "kept": 53495,
+ "dropped_exact_massive_sentence": 256,
+ "dropped_near_dev_or_test": 1028,
+ "dropped_duplicate": 2216,
+ "dropped_malformed": 3178,
+ "prompts": 3000,
+ "generator": "Qwen/Qwen3-4B-Instruct-2507",
+ "minutes": 17.0
+}

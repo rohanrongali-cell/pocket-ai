@@ -1,0 +1,439 @@
+{
+ "shipped": {
+  "Pocket-tiny": {
+   "run": "pocket_tiny_v3_aug4",
+   "base": "google/bert_uncased_L-2_H-128_A-2",
+   "params": 4391467,
+   "args": {
+    "data": "data\\en-US.jsonl",
+    "base": "google/bert_uncased_L-2_H-128_A-2",
+    "out": "results\\runs\\pocket_tiny_v3_aug4",
+    "epochs": 20,
+    "lr": 0.0005,
+    "batch": 32,
+    "max_len": 64,
+    "seed": 13,
+    "patience": 6,
+    "threads": 0,
+    "augment": 4,
+    "static_augment": true,
+    "teacher": "results\\runs\\teacher_v2,results\\runs\\teacher_s7,results\\runs\\teacher_s42,results\\runs\\teacher_deberta",
+    "unlabeled": "results\\generated.jsonl",
+    "unlabeled_limit": 0,
+    "kd_alpha": 0.3,
+    "kd_temp": 2.0,
+    "limit_train": 0
+   },
+   "pytorch_test": {
+    "n": 2974,
+    "intent_accuracy": 0.8705447209145931,
+    "slot_f1": 0.7730630475863254,
+    "exact_match": 0.6755211835911231
+   },
+   "js_int8_test": {
+    "n": 2974,
+    "intent_accuracy": 0.871217215870881,
+    "slot_f1": 0.7723451706982329,
+    "exact_match": 0.6765299260255548
+   },
+   "js_int8_dev": {
+    "n": 2033,
+    "intent_accuracy": 0.8780127889818002,
+    "slot_f1": 0.7929389312977099,
+    "exact_match": 0.6871618298081653
+   },
+   "engine": "params 4.39M, 2974 examples, mean 5.37 ms/example",
+   "weights_bytes": 4536776,
+   "ask_threshold": 0.925,
+   "selective_test": [
+    {
+     "threshold": 0.0,
+     "answers_directly": 1.0,
+     "right_when_answering": 0.871217215870881,
+     "asks": 0.0,
+     "right_action_offered": 0.871217215870881
+    },
+    {
+     "threshold": 0.9,
+     "answers_directly": 0.9176193678547411,
+     "right_when_answering": 0.9146207401978746,
+     "asks": 0.08238063214525891,
+     "right_action_offered": 0.8940820443846671
+    },
+    {
+     "threshold": 0.925,
+     "answers_directly": 0.9065232010759919,
+     "right_when_answering": 0.9176557863501483,
+     "asks": 0.09347679892400806,
+     "right_action_offered": 0.8964357767316745
+    },
+    {
+     "threshold": 0.99,
+     "answers_directly": 0.8402824478816409,
+     "right_when_answering": 0.9387755102040817,
+     "asks": 0.1597175521183591,
+     "right_action_offered": 0.9078681909885676
+    }
+   ],
+   "teachers": [
+    {
+     "run": "teacher_v2",
+     "base": "FacebookAI/roberta-large",
+     "params": 354485419,
+     "dev_em": 0.7545499262174127,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.9028244788164089,
+      "slot_f1": 0.8211001214645149,
+      "exact_match": 0.7330195023537324
+     }
+    },
+    {
+     "run": "teacher_s7",
+     "base": "FacebookAI/roberta-large",
+     "params": 354485419,
+     "dev_em": 0.7530742744712248,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.9014794889038332,
+      "slot_f1": 0.8198260869565217,
+      "exact_match": 0.7377269670477471
+     }
+    },
+    {
+     "run": "teacher_s42",
+     "base": "FacebookAI/roberta-large",
+     "params": 354485419,
+     "dev_em": 0.7535661583866208,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.894754539340955,
+      "slot_f1": 0.8210562890896456,
+      "exact_match": 0.7316745124411567
+     }
+    },
+    {
+     "run": "teacher_deberta",
+     "base": "microsoft/deberta-v3-large",
+     "params": 434187435,
+     "dev_em": 0.7402852926709297,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.9034969737726967,
+      "slot_f1": 0.8155070958809275,
+      "exact_match": 0.7370544720914594
+     }
+    }
+   ]
+  },
+  "Pocket": {
+   "run": "pocket_v3_aug4",
+   "base": "google/bert_uncased_L-4_H-256_A-4",
+   "params": 11148715,
+   "args": {
+    "data": "data\\en-US.jsonl",
+    "base": "google/bert_uncased_L-4_H-256_A-4",
+    "out": "results\\runs\\pocket_v3_aug4",
+    "epochs": 20,
+    "lr": 0.0002,
+    "batch": 32,
+    "max_len": 64,
+    "seed": 13,
+    "patience": 6,
+    "threads": 0,
+    "augment": 4,
+    "static_augment": true,
+    "teacher": "results\\runs\\teacher_v2,results\\runs\\teacher_s7,results\\runs\\teacher_s42,results\\runs\\teacher_deberta",
+    "unlabeled": "results\\generated.jsonl",
+    "unlabeled_limit": 0,
+    "kd_alpha": 0.3,
+    "kd_temp": 2.0,
+    "limit_train": 0
+   },
+   "pytorch_test": {
+    "n": 2974,
+    "intent_accuracy": 0.887020847343645,
+    "slot_f1": 0.8058874458874458,
+    "exact_match": 0.7114996637525218
+   },
+   "js_int8_test": {
+    "n": 2974,
+    "intent_accuracy": 0.886684599865501,
+    "slot_f1": 0.8070600449904828,
+    "exact_match": 0.7128446536650975
+   },
+   "js_int8_dev": {
+    "n": 2033,
+    "intent_accuracy": 0.8903098868666994,
+    "slot_f1": 0.8267052301759461,
+    "exact_match": 0.7235612395474668
+   },
+   "engine": "params 11.15M, 2974 examples, mean 40.81 ms/example",
+   "weights_bytes": 11352392,
+   "ask_threshold": 0.95,
+   "selective_test": [
+    {
+     "threshold": 0.0,
+     "answers_directly": 1.0,
+     "right_when_answering": 0.886684599865501,
+     "asks": 0.0,
+     "right_action_offered": 0.886684599865501
+    },
+    {
+     "threshold": 0.9,
+     "answers_directly": 0.9280430396772025,
+     "right_when_answering": 0.9239130434782609,
+     "asks": 0.07195696032279758,
+     "right_action_offered": 0.9082044384667115
+    },
+    {
+     "threshold": 0.95,
+     "answers_directly": 0.9065232010759919,
+     "right_when_answering": 0.9336053412462908,
+     "asks": 0.09347679892400806,
+     "right_action_offered": 0.9132481506388702
+    },
+    {
+     "threshold": 0.99,
+     "answers_directly": 0.8621385339609953,
+     "right_when_answering": 0.9477379095163807,
+     "asks": 0.1378614660390047,
+     "right_action_offered": 0.9196368527236046
+    }
+   ],
+   "teachers": [
+    {
+     "run": "teacher_v2",
+     "base": "FacebookAI/roberta-large",
+     "params": 354485419,
+     "dev_em": 0.7545499262174127,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.9028244788164089,
+      "slot_f1": 0.8211001214645149,
+      "exact_match": 0.7330195023537324
+     }
+    },
+    {
+     "run": "teacher_s7",
+     "base": "FacebookAI/roberta-large",
+     "params": 354485419,
+     "dev_em": 0.7530742744712248,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.9014794889038332,
+      "slot_f1": 0.8198260869565217,
+      "exact_match": 0.7377269670477471
+     }
+    },
+    {
+     "run": "teacher_s42",
+     "base": "FacebookAI/roberta-large",
+     "params": 354485419,
+     "dev_em": 0.7535661583866208,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.894754539340955,
+      "slot_f1": 0.8210562890896456,
+      "exact_match": 0.7316745124411567
+     }
+    },
+    {
+     "run": "teacher_deberta",
+     "base": "microsoft/deberta-v3-large",
+     "params": 434187435,
+     "dev_em": 0.7402852926709297,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.9034969737726967,
+      "slot_f1": 0.8155070958809275,
+      "exact_match": 0.7370544720914594
+     }
+    }
+   ]
+  },
+  "Pocket-plus": {
+   "run": "pocket_plus_v3_aug4",
+   "base": "google/bert_uncased_L-4_H-512_A-8",
+   "params": 28588715,
+   "args": {
+    "data": "data\\en-US.jsonl",
+    "base": "google/bert_uncased_L-4_H-512_A-8",
+    "out": "results\\runs\\pocket_plus_v3_aug4",
+    "epochs": 20,
+    "lr": 0.0001,
+    "batch": 32,
+    "max_len": 64,
+    "seed": 13,
+    "patience": 6,
+    "threads": 0,
+    "augment": 4,
+    "static_augment": true,
+    "teacher": "results\\runs\\teacher_v2,results\\runs\\teacher_s7,results\\runs\\teacher_s42,results\\runs\\teacher_deberta",
+    "unlabeled": "results\\generated.jsonl",
+    "unlabeled_limit": 0,
+    "kd_alpha": 0.3,
+    "kd_temp": 2.0,
+    "limit_train": 0
+   },
+   "pytorch_test": {
+    "n": 2974,
+    "intent_accuracy": 0.8910558170813719,
+    "slot_f1": 0.8189685012114919,
+    "exact_match": 0.7239408204438467
+   },
+   "js_int8_test": {
+    "n": 2974,
+    "intent_accuracy": 0.8913920645595158,
+    "slot_f1": 0.818480706004499,
+    "exact_match": 0.7239408204438467
+   },
+   "js_int8_dev": {
+    "n": 2033,
+    "intent_accuracy": 0.9026069847515986,
+    "slot_f1": 0.8429911036306804,
+    "exact_match": 0.7447122479094933
+   },
+   "engine": "params 28.59M, 2974 examples, mean 180.39 ms/example",
+   "weights_bytes": 28870728,
+   "ask_threshold": 0.95,
+   "selective_test": [
+    {
+     "threshold": 0.0,
+     "answers_directly": 1.0,
+     "right_when_answering": 0.8913920645595158,
+     "asks": 0.0,
+     "right_action_offered": 0.8913920645595158
+    },
+    {
+     "threshold": 0.9,
+     "answers_directly": 0.9344317417619368,
+     "right_when_answering": 0.9262324577186039,
+     "asks": 0.06556825823806321,
+     "right_action_offered": 0.9108944182918628
+    },
+    {
+     "threshold": 0.95,
+     "answers_directly": 0.9132481506388702,
+     "right_when_answering": 0.93519882179676,
+     "asks": 0.08675184936112978,
+     "right_action_offered": 0.9152656355077337
+    },
+    {
+     "threshold": 0.99,
+     "answers_directly": 0.875252185608608,
+     "right_when_answering": 0.9500576258163658,
+     "asks": 0.12474781439139207,
+     "right_action_offered": 0.9250168123739072
+    }
+   ],
+   "teachers": [
+    {
+     "run": "teacher_v2",
+     "base": "FacebookAI/roberta-large",
+     "params": 354485419,
+     "dev_em": 0.7545499262174127,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.9028244788164089,
+      "slot_f1": 0.8211001214645149,
+      "exact_match": 0.7330195023537324
+     }
+    },
+    {
+     "run": "teacher_s7",
+     "base": "FacebookAI/roberta-large",
+     "params": 354485419,
+     "dev_em": 0.7530742744712248,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.9014794889038332,
+      "slot_f1": 0.8198260869565217,
+      "exact_match": 0.7377269670477471
+     }
+    },
+    {
+     "run": "teacher_s42",
+     "base": "FacebookAI/roberta-large",
+     "params": 354485419,
+     "dev_em": 0.7535661583866208,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.894754539340955,
+      "slot_f1": 0.8210562890896456,
+      "exact_match": 0.7316745124411567
+     }
+    },
+    {
+     "run": "teacher_deberta",
+     "base": "microsoft/deberta-v3-large",
+     "params": 434187435,
+     "dev_em": 0.7402852926709297,
+     "test": {
+      "n": 2974,
+      "intent_accuracy": 0.9034969737726967,
+      "slot_f1": 0.8155070958809275,
+      "exact_match": 0.7370544720914594
+     }
+    }
+   ]
+  }
+ },
+ "generated": {
+  "count": 53495,
+  "stats": {
+   "kept": 53495,
+   "dropped_exact_massive_sentence": 256,
+   "dropped_near_dev_or_test": 1028,
+   "dropped_duplicate": 2216,
+   "dropped_malformed": 3178,
+   "prompts": 3000,
+   "generator": "Qwen/Qwen3-4B-Instruct-2507",
+   "minutes": 17.0
+  }
+ },
+ "baselines": {
+  "HuggingFaceTB/SmolLM2-135M-Instruct": {
+   "params": 134515008,
+   "n": 2974,
+   "intent_accuracy": 0.09952925353059852,
+   "slot_f1": 0.07773993187737928,
+   "exact_match": 0.014458641560188298
+  },
+  "HuggingFaceTB/SmolLM2-360M-Instruct": {
+   "params": 361821120,
+   "n": 2974,
+   "intent_accuracy": 0.1089441829186281,
+   "slot_f1": 0.12156357388316151,
+   "exact_match": 0.023537323470073975
+  },
+  "LiquidAI/LFM2-350M": {
+   "params": 354483968,
+   "n": 2974,
+   "intent_accuracy": 0.1809011432414257,
+   "slot_f1": 0.15168657029122146,
+   "exact_match": 0.03900470746469401
+  },
+  "Qwen/Qwen2.5-0.5B-Instruct": {
+   "params": 494032768,
+   "n": 2974,
+   "intent_accuracy": 0.33221250840618693,
+   "slot_f1": 0.1533667993768392,
+   "exact_match": 0.06287827841291191
+  },
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "params": 1543714304,
+   "n": 2974,
+   "intent_accuracy": 0.5669132481506388,
+   "slot_f1": 0.264397507977511,
+   "exact_match": 0.11768661735036987
+  },
+  "Qwen/Qwen3-0.6B": {
+   "params": 596049920,
+   "n": 2974,
+   "intent_accuracy": 0.49226630800269,
+   "slot_f1": 0.21251071122536416,
+   "exact_match": 0.07330195023537324
+  }
+ }
+}

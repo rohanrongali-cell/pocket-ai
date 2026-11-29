@@ -1,0 +1,112 @@
+{
+ "about": "This page runs Google BERT-mini (Apache-2.0, 11.1M parameters) fine-tuned for intent detection and slot filling on Amazon's MASSIVE dataset (CC BY 4.0, FitzGerald et al., 2022), learning from 4 larger teacher models (3\u00d7 RoBERTa-large, DeBERTa-v3-large; knowledge distillation) on the training set plus 53,495 practice commands written by Qwen3-4B-Instruct-2507 and labeled only by the teachers. Its weights are 8-bit quantized and run on a dependency-free JavaScript engine embedded in this file. It understands 60 assistant intents and 55 slot types. It doesn't take actions: the cards above show what an assistant would do with its output.",
+ "rows": [
+  {
+   "name": "Pocket-tiny (this project)",
+   "params": "4.4M",
+   "ours": true,
+   "intent_accuracy": 0.871217215870881,
+   "slot_f1": 0.7723451706982329,
+   "exact_match": 0.6765299260255548
+  },
+  {
+   "name": "Pocket (this project)",
+   "params": "11M",
+   "ours": true,
+   "intent_accuracy": 0.886684599865501,
+   "slot_f1": 0.8070600449904828,
+   "exact_match": 0.7128446536650975
+  },
+  {
+   "name": "Pocket-plus (this project)",
+   "params": "29M",
+   "ours": true,
+   "intent_accuracy": 0.8913920645595158,
+   "slot_f1": 0.818480706004499,
+   "exact_match": 0.7239408204438467
+  },
+  {
+   "name": "SmolLM2-135M-Instruct",
+   "params": "135M",
+   "ours": false,
+   "intent_accuracy": 0.09952925353059852,
+   "slot_f1": 0.07773993187737928,
+   "exact_match": 0.014458641560188298
+  },
+  {
+   "name": "LFM2-350M",
+   "params": "354M",
+   "ours": false,
+   "intent_accuracy": 0.1809011432414257,
+   "slot_f1": 0.15168657029122146,
+   "exact_match": 0.03900470746469401
+  },
+  {
+   "name": "SmolLM2-360M-Instruct",
+   "params": "362M",
+   "ours": false,
+   "intent_accuracy": 0.1089441829186281,
+   "slot_f1": 0.12156357388316151,
+   "exact_match": 0.023537323470073975
+  },
+  {
+   "name": "Qwen2.5-0.5B-Instruct",
+   "params": "494M",
+   "ours": false,
+   "intent_accuracy": 0.33221250840618693,
+   "slot_f1": 0.1533667993768392,
+   "exact_match": 0.06287827841291191
+  },
+  {
+   "name": "Qwen3-0.6B",
+   "params": "596M",
+   "ours": false,
+   "intent_accuracy": 0.49226630800269,
+   "slot_f1": 0.21251071122536416,
+   "exact_match": 0.07330195023537324
+  },
+  {
+   "name": "Qwen2.5-1.5B-Instruct",
+   "params": "1.5B",
+   "ours": false,
+   "intent_accuracy": 0.5669132481506388,
+   "slot_f1": 0.264397507977511,
+   "exact_match": 0.11768661735036987
+  }
+ ],
+ "note": "All rows: the full en-US test set (2,974 commands), scored by the same code. Pocket numbers come from this project's own 8-bit JavaScript engine (the one in this page). The general LLMs were not fine-tuned: each got the full list of 60 intents and 55 slot types plus 18 worked examples (one per scenario), greedy decoding, lenient parsing. Exact match = intent and every slot right.",
+ "ask_threshold": 0.95,
+ "selective": {
+  "rows": [
+   {
+    "threshold": 0.0,
+    "answers_directly": 1.0,
+    "right_when_answering": 0.886684599865501,
+    "asks": 0.0,
+    "right_action_offered": 0.886684599865501
+   },
+   {
+    "threshold": 0.9,
+    "answers_directly": 0.9280430396772025,
+    "right_when_answering": 0.9239130434782609,
+    "asks": 0.07195696032279758,
+    "right_action_offered": 0.9082044384667115
+   },
+   {
+    "threshold": 0.95,
+    "answers_directly": 0.9065232010759919,
+    "right_when_answering": 0.9336053412462908,
+    "asks": 0.09347679892400806,
+    "right_action_offered": 0.9132481506388702
+   },
+   {
+    "threshold": 0.99,
+    "answers_directly": 0.8621385339609953,
+    "right_when_answering": 0.9477379095163807,
+    "asks": 0.1378614660390047,
+    "right_action_offered": 0.9196368527236046
+   }
+  ],
+  "note": "Pocket on the same 2,974 test commands. Below 95% confidence the page asks \"did you mean A or B?\" with its top two guesses instead of acting. The threshold was picked on the separate dev set (ask on at most 10% of commands). \"Right action offered\" counts a command as handled if it acted correctly, or asked and the right intent was one of its two options."
+ }
+}

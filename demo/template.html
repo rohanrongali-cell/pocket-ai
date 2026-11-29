@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket · offline assistant brain</title>
+<style>
+  :root {
+    --bg: #0b0d12; --panel: #13161e; --panel-2: #1a1e29; --line: #262b38;
+    --text: #e9ecf3; --muted: #8b93a7; --accent: #7cf2c4; --accent-2: #8ab4ff; --warn: #ffb86b;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  body { min-height: 100vh; display: flex; justify-content: center; padding: 48px 20px 64px; }
+  main { width: 100%; max-width: 760px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 34px; height: 34px; border-radius: 10px; background: radial-gradient(circle at 30% 30%, var(--accent), #2a9d78 70%); box-shadow: 0 0 24px #7cf2c455; }
+  h1 { font-size: 28px; letter-spacing: -0.02em; margin: 0; }
+  .net { font: 12px var(--mono); color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .dot.off { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+  .tagline { color: var(--muted); margin: 10px 0 22px; font-size: 16px; line-height: 1.5; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+  .stat { font: 12px var(--mono); background: var(--panel); border: 1px solid var(--line); color: var(--muted); padding: 6px 10px; border-radius: 999px; }
+  .stat b { color: var(--text); font-weight: 600; }
+  .ask { position: relative; }
+  input {
+    width: 100%; font: 20px var(--sans); color: var(--text); background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 20px 22px; outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px #7cf2c41f; }
+  input::placeholder { color: #5b6275; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 26px; }
+  .chip { font: 13px var(--sans); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; cursor: pointer; transition: all .15s; }
+  .chip:hover { color: var(--text); border-color: var(--accent-2); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; min-height: 150px; }
+  .action { font-size: 22px; line-height: 1.35; margin: 0 0 16px; }
+  .action .emoji { margin-right: 6px; }
+  .empty { color: #5b6275; font-size: 16px; }
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .intent { font: 13px var(--mono); color: var(--accent); background: #7cf2c414; border: 1px solid #7cf2c433; padding: 5px 9px; border-radius: 8px; }
+  .bar { flex: 1; min-width: 140px; height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: 999px; transition: width .2s; }
+  .conf { font: 12px var(--mono); color: var(--muted); min-width: 92px; text-align: right; }
+  .slots { display: flex; flex-wrap: wrap; gap: 8px; }
+  .slot { font: 13px var(--mono); background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+  .slot i { font-style: normal; color: var(--accent-2); margin-right: 6px; }
+  .tokens { margin-top: 16px; font: 12px var(--mono); color: #5b6275; line-height: 1.9; }
+  .tokens span { padding: 2px 4px; border-radius: 4px; }
+  .tokens span.tagged { color: var(--text); background: #8ab4ff1f; }
+  section.bench { margin-top: 36px; }
+  h2 { font-size: 15px; letter-spacing: .02em; color: var(--muted); font-weight: 600; margin: 0 0 12px; text-transform: uppercase; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  td { font-family: var(--mono); font-size: 13px; }
+  tr.ours td { color: var(--accent); font-weight: 600; }
+  .note { color: #5b6275; font-size: 12.5px; line-height: 1.6; margin-top: 12px; }
+  footer { margin-top: 36px; color: #5b6275; font-size: 12.5px; line-height: 1.7; }
+  footer a { color: var(--muted); }
+  .loading { color: var(--muted); font: 13px var(--mono); }
+  .unsure { margin: 0 0 14px; color: var(--warn); font-size: 17px; }
+  .choices { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .choice { font: 16px var(--sans); color: var(--text); background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 14px; cursor: pointer; text-align: left; transition: border-color .15s; }
+  .choice:hover { border-color: var(--accent); }
+  .choice small { display: block; color: var(--muted); font: 12px var(--mono); margin-top: 4px; }
+  .picked { font: 12px var(--mono); color: var(--muted); margin-left: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><div class="logo"></div><h1>Pocket</h1></div>
+    <div class="net"><span class="dot" id="netdot"></span><span id="nettext">checking connection…</span></div>
+  </header>
+  <p class="tagline">An assistant brain small enough to live in one web page. It turns what you say into an action
+    and runs entirely in this tab. No server, no API key, no internet.</p>
+  <div class="stats" id="stats"><span class="loading">loading model…</span></div>
+
+  <div class="ask">
+    <input id="input" autocomplete="off" spellcheck="false" placeholder="Try: wake me up at seven tomorrow" disabled>
+  </div>
+  <div class="examples" id="examples"></div>
+
+  <div class="card" id="card"><p class="empty">Type a command. It's parsed as you type.</p></div>
+
+  <section class="bench">
+    <h2>Benchmark · Amazon MASSIVE (en-US test, 2,974 commands)</h2>
+    <table id="bench"></table>
+    <p class="note" id="benchnote"></p>
+  </section>
+  <section class="bench" id="selsection" hidden>
+    <h2>When it's unsure, it asks</h2>
+    <table id="selective"></table>
+    <p class="note" id="selnote"></p>
+  </section>
+
+  <footer id="about"></footer>
+</main>
+
+<script type="application/json" id="pocket-meta">__META__</script>
+<script type="application/json" id="pocket-bench">__BENCH__</script>
+<script type="text/plain" id="pocket-weights">__WEIGHTS__</script>
+<script>__ENGINE__</script>
+<script>
+(function () {
+  "use strict";
+  const ACTIONS = {
+    alarm_query: ["⏰", "Checking your alarms[ for {date}][ at {time}]"],
+    alarm_remove: ["⏰", "Removing the alarm[ for {time}][ {date}]"],
+    alarm_set: ["⏰", "Alarm set[ for {time}][ {date}]"],
+    audio_volume_down: ["🔉", "Turning the volume down"],
+    audio_volume_mute: ["🔇", "Muted"],
+    audio_volume_other: ["🔊", "Adjusting the audio"],
+    audio_volume_up: ["🔊", "Turning the volume up"],
+    calendar_query: ["📅", "Checking your calendar[ for {event_name}][ {date}][ at {time}]"],
+    calendar_remove: ["📅", "Removing[ {event_name}] from your calendar[ {date}]"],
+    calendar_set: ["📅", "Adding[ {event_name|relation}] to your calendar[ {date}][ at {time}][ with {person}]"],
+    cooking_query: ["🍳", "Looking up cooking info[ for {food_type}]"],
+    cooking_recipe: ["🍳", "Finding a recipe[ for {food_type}]"],
+    datetime_convert: ["🕒", "Converting the time[ to {time_zone}][ for {place_name}]"],
+    datetime_query: ["🕒", "Checking the time[ in {place_name}][ {date}]"],
+    email_addcontact: ["📇", "Adding[ {person}] to your contacts[ ({email_address})]"],
+    email_query: ["📧", "Checking your email[ from {person}][ {date}]"],
+    email_querycontact: ["📇", "Looking up[ {person}'s][ {personal_info}]"],
+    email_sendemail: ["📧", "Sending an email[ to {person}][ about {event_name}]"],
+    general_greet: ["👋", "Hey! How can I help?"],
+    general_joke: ["😄", "Telling a[ {joke_type}] joke"],
+    general_quirky: ["💬", "Just chatting"],
+    iot_cleaning: ["🧹", "Starting the robot vacuum[ in the {house_place}]"],
+    iot_coffee: ["☕", "Making[ a {coffee_type}] coffee"],
+    iot_hue_lightchange: ["💡", "Changing the lights[ to {color_type}][ in the {house_place}]"],
+    iot_hue_lightdim: ["💡", "Dimming the lights[ in the {house_place}]"],
+    iot_hue_lightoff: ["💡", "Turning the lights off[ in the {house_place}]"],
+    iot_hue_lighton: ["💡", "Turning the lights on[ in the {house_place}]"],
+    iot_hue_lightup: ["💡", "Brightening the lights[ in the {house_place}]"],
+    iot_wemo_off: ["🔌", "Switching off[ the {device_type}]"],
+    iot_wemo_on: ["🔌", "Switching on[ the {device_type}]"],
+    lists_createoradd: ["📝", "Adding to[ your {list_name}] list"],
+    lists_query: ["📝", "Reading[ your {list_name}] list"],
+    lists_remove: ["📝", "Removing from[ your {list_name}] list"],
+    music_dislikeness: ["👎", "Got it, you don't like this[ {song_name}]"],
+    music_likeness: ["👍", "Saved to your likes[: {song_name}][ by {artist_name}]"],
+    music_query: ["🎵", "Checking what's playing"],
+    music_settings: ["🎵", "Changing playback[: {player_setting}]"],
+    news_query: ["📰", "Getting the news[ about {news_topic}][ {date}]"],
+    play_audiobook: ["🎧", "Playing[ {audiobook_name}][ by {audiobook_author}]"],
+    play_game: ["🎮", "Starting[ {game_name}]"],
+    play_music: ["🎵", "Playing[ {song_name}][ {music_genre}][ by {artist_name}][ from {playlist_name}]"],
+    play_podcasts: ["🎙", "Playing[ {podcast_name}][ {podcast_descriptor}]"],
+    play_radio: ["📻", "Playing[ {radio_name}] radio"],
+    qa_currency: ["💱", "Converting[ {currency_name}]"],
+    qa_definition: ["📖", "Defining[ “{definition_word}”]"],
+    qa_factoid: ["❓", "Looking that up"],
+    qa_maths: ["🧮", "Doing the math"],
+    qa_stock: ["📈", "Checking the stock price[ of {business_name}]"],
+    recommendation_events: ["🎟", "Finding events[ near {place_name}][ {date}]"],
+    recommendation_locations: ["📍", "Finding[ {business_type}][ near {place_name}]"],
+    recommendation_movies: ["🎬", "Recommending[ {movie_type}] movies"],
+    social_post: ["📣", "Posting[ to {app_name}]"],
+    social_query: ["🔔", "Checking[ {app_name}] updates"],
+    takeaway_order: ["🥡", "Ordering[ {food_type}][ from {business_name}]"],
+    takeaway_query: ["🥡", "Checking your takeaway[ from {business_name}]"],
+    transport_query: ["🚆", "Checking[ {transport_type}] times[ to {place_name}]"],
+    transport_taxi: ["🚕", "Booking a[ {transport_agency}] ride[ to {place_name}][ {time}]"],
+    transport_ticket: ["🎫", "Booking a[ {transport_type}] ticket[ to {place_name}][ {date}]"],
+    transport_traffic: ["🚗", "Checking traffic[ to {place_name}]"],
+    weather_query: ["🌤", "Checking the weather[ in {place_name}][ {date}][ ({weather_descriptor})]"],
+  };
+  const EXAMPLES = [
+    "wake me up at seven tomorrow", "turn the kitchen lights blue", "what's the weather in tokyo this weekend",
+    "play some jazz by miles davis", "order a pepperoni pizza from dominos", "remind me about the dentist on friday at 3pm",
+    "how much is twenty euros in dollars", "send an email to sarah about the budget meeting", "is traffic bad on the way to work",
+    "tell me a joke", "add milk to my shopping list", "book a train ticket to boston for monday",
+    "what's 12 times 8", "set the lights",
+  ];
+
+  const clean = (v) => v.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}%]+$/gu, "");
+  const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function describe(result) {
+    const entry = ACTIONS[result.intent] || ["✨", result.intent.replace(/_/g, " ")];
+    const values = {};
+    for (const s of result.slots) if (!(s.type in values)) values[s.type] = clean(s.value);
+    const text = entry[1].replace(/\[([^\]]*)\]/g, (_, part) => {
+      let ok = true;
+      const filled = part.replace(/\{([\w|]+)\}/g, (_, keys) => {
+        const key = keys.split("|").find((k) => values[k]);  // {a|b}: the first slot that is present
+        return key ? values[key] : ((ok = false), "");
+      });
+      return ok ? filled : "";
+    });
+    return { emoji: entry[0], text: text };
+  }
+
+  let askBelow = 0;  // set from the benchmark data: below this confidence, ask "did you mean ...?"
+
+  function render(result, input) {
+    const card = document.getElementById("card");
+    if (!result.intent) {
+      card.innerHTML = '<p class="empty">Type a command. It\'s parsed as you type.</p>';
+      return;
+    }
+    const pct = Math.round(result.confidence * 100);
+    const slots = result.slots.map((s) => `<span class="slot"><i>${escapeHtml(s.type)}</i>${escapeHtml(clean(s.value))}</span>`).join("");
+    const tokens = result.words.map((w, i) => `<span class="${result.tags[i] !== "O" ? "tagged" : ""}" title="${escapeHtml(result.tags[i])}">${escapeHtml(w)}</span>`).join(" ");
+    const details =
+      `<div class="row"><span class="intent">${escapeHtml(result.intent)}</span>` +
+      `<div class="bar"><span style="width:${pct}%"></span></div><span class="conf">${pct}% · ${result.ms.toFixed(1)} ms</span>` +
+      (result.picked ? '<span class="picked">you picked this</span>' : "") + `</div>` +
+      `<div class="slots">${slots || '<span class="slot"><i>slots</i>none</span>'}</div>` +
+      `<div class="tokens">${tokens}</div>`;
+    if (result.confidence < askBelow && !result.picked) {
+      const options = [[result.intent, result.confidence], [result.runnerUp, result.runnerUpConfidence]];
+      card.innerHTML = `<p class="unsure">Not sure. Did you mean…</p><div class="choices">` +
+        options.map(([intent, p], i) => {
+          const d = describe(Object.assign({}, result, { intent: intent }));
+          return `<button class="choice" data-i="${i}"><span class="emoji">${d.emoji}</span> ${escapeHtml(d.text)}` +
+            `<small>${escapeHtml(intent)} · ${Math.round(p * 100)}%</small></button>`;
+        }).join("") + `</div>` + details;
+      card.querySelectorAll(".choice").forEach((button) => {
+        button.onclick = () => {
+          const [intent, p] = options[Number(button.dataset.i)];
+          render(Object.assign({}, result, { intent: intent, confidence: p, picked: true }), input);
+        };
+      });
+      return;
+    }
+    const d = describe(result);
+    card.innerHTML = `<p class="action"><span class="emoji">${d.emoji}</span>${escapeHtml(d.text)}</p>` + details;
+  }
+
+  function updateNet() {
+    const on = navigator.onLine;
+    document.getElementById("netdot").className = "dot" + (on ? "" : " off");
+    document.getElementById("nettext").textContent = on ? "online, but not using it" : "offline, still working";
+  }
+  window.addEventListener("online", updateNet);
+  window.addEventListener("offline", updateNet);
+  updateNet();
+
+  function renderBench(bench) {
+    const table = document.getElementById("bench");
+    const fmt = (x) => (x * 100).toFixed(1) + "%";
+    table.innerHTML = "<tr><th>Model</th><th>Params</th><th>Intent acc.</th><th>Slot F1</th><th>Exact match</th></tr>" +
+      bench.rows.map((r) => `<tr class="${r.ours ? "ours" : ""}"><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.params)}</td>` +
+        `<td>${fmt(r.intent_accuracy)}</td><td>${fmt(r.slot_f1)}</td><td>${fmt(r.exact_match)}</td></tr>`).join("");
+    document.getElementById("benchnote").textContent = bench.note;
+    if (bench.selective) {
+      const rows = bench.selective.rows;
+      document.getElementById("selective").innerHTML =
+        "<tr><th>Rule</th><th>Answers directly</th><th>Right when it answers</th><th>Right action offered</th></tr>" +
+        rows.map((r) => {
+          const rule = r.threshold === 0 ? "Always answer" : `Ask below ${Math.round(r.threshold * 100)}% sure` +
+            (r.threshold === bench.ask_threshold ? " (this page)" : "");
+          return `<tr class="${r.threshold === bench.ask_threshold ? "ours" : ""}"><td>${rule}</td><td>${fmt(r.answers_directly)}</td>` +
+            `<td>${fmt(r.right_when_answering)}</td><td>${fmt(r.right_action_offered)}</td></tr>`;
+        }).join("");
+      document.getElementById("selnote").textContent = bench.selective.note;
+      document.getElementById("selsection").hidden = false;
+    }
+  }
+
+  setTimeout(function () {
+    const meta = JSON.parse(document.getElementById("pocket-meta").textContent);
+    const b64 = document.getElementById("pocket-weights").textContent.trim();
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const model = new Pocket.PocketModel(meta, bytes.buffer);
+    const bench = JSON.parse(document.getElementById("pocket-bench").textContent);
+    askBelow = bench.ask_threshold || 0;
+    renderBench(bench);
+    document.getElementById("about").textContent = bench.about || "";
+
+    const sizeMb = (bytes.length / 1e6).toFixed(1);
+    const warm = model.parse("set an alarm for seven am");
+    document.getElementById("stats").innerHTML =
+      `<span class="stat"><b>${(model.parameterCount / 1e6).toFixed(1)}M</b> parameters</span>` +
+      `<span class="stat"><b>${sizeMb} MB</b> of weights</span>` +
+      `<span class="stat"><b>${warm.ms.toFixed(0)} ms</b> per command</span>` +
+      `<span class="stat"><b>0</b> network requests</span>`;
+
+    const input = document.getElementById("input");
+    input.disabled = false;
+    input.focus();
+    let timer = null;
+    const run = () => render(model.parse(input.value), input.value);
+    input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 60); });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
+
+    const examples = document.getElementById("examples");
+    for (const text of EXAMPLES) {
+      const chip = document.createElement("button");
+      chip.className = "chip";
+      chip.textContent = text;
+      chip.onclick = () => { input.value = text; run(); input.focus(); };
+      examples.appendChild(chip);
+    }
+  }, 30);
+})();
+</script>
+</body>
+</html>
